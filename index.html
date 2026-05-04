@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roma · Acciones visuales</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#f3f4f6;
+  padding:20px;
+}
+
+h1{
+  text-align:center;
+  color:#8b0000;
+  font-size:38px;
+}
+
+h2{
+  text-align:center;
+  color:#1f2937;
+}
+
+.actividad{
+  background:white;
+  border-radius:22px;
+  padding:25px;
+  margin:25px auto;
+  max-width:1100px;
+  box-shadow:0 4px 15px #0002;
+}
+
+.zona{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+}
+
+.columna{
+  border:5px solid #374151;
+  border-radius:20px;
+  padding:20px;
+  background:#fff;
+}
+
+.card{
+  border:3px solid #d1d5db;
+  border-radius:18px;
+  padding:18px;
+  margin:15px 0;
+  text-align:center;
+  font-size:26px;
+  font-weight:bold;
+  background:#f9fafb;
+  cursor:pointer;
+}
+
+.card:hover{
+  background:#e0f2fe;
+}
+
+.icono{
+  font-size:70px;
+  display:block;
+  margin-bottom:10px;
+}
+
+.correcto{
+  background:#dcfce7 !important;
+  border-color:#22c55e;
+}
+
+.error{
+  background:#fee2e2 !important;
+  border-color:#ef4444;
+}
+
+.boton{
+  display:block;
+  margin:25px auto;
+  padding:15px 25px;
+  font-size:22px;
+  border:0;
+  border-radius:15px;
+  background:#8b0000;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.resultado{
+  text-align:center;
+  font-size:26px;
+  font-weight:bold;
+  margin-top:20px;
+}
+
+@media(max-width:800px){
+  .zona{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>ROMA · ACCIONES VISUALES</h1>
+
+<div class="actividad">
+<h2>ACTIVIDAD 1 · Une personaje con acción</h2>
+
+<div class="zona">
+
+<div class="columna">
+  <div class="card" onclick="elegir(this,'manda')"><span class="icono">👑</span>EMPERADOR</div>
+  <div class="card" onclick="elegir(this,'protege')"><span class="icono">🛡️</span>SOLDADO</div>
+  <div class="card" onclick="elegir(this,'lucha')"><span class="icono">⚔️</span>GLADIADOR</div>
+  <div class="card" onclick="elegir(this,'carreras')"><span class="icono">🏟️</span>CIRCO</div>
+  <div class="card" onclick="elegir(this,'agua')"><span class="icono">💧</span>ACUEDUCTO</div>
+</div>
+
+<div class="columna">
+  <div class="card" onclick="comprobar(this,'manda')">MANDA</div>
+  <div class="card" onclick="comprobar(this,'protege')">PROTEGE</div>
+  <div class="card" onclick="comprobar(this,'lucha')">LUCHA</div>
+  <div class="card" onclick="comprobar(this,'agua')">LLEVA AGUA</div>
+  <div class="card" onclick="comprobar(this,'carreras')">HAY CARRERAS</div>
+</div>
+
+</div>
+
+<div class="resultado" id="resultado1">Primero toca una imagen. Después toca su acción.</div>
+</div>
+
+<div class="actividad">
+<h2>ACTIVIDAD 2 · Une lugar con frase</h2>
+
+<div class="zona">
+
+<div class="columna">
+  <div class="card" onclick="elegir(this,'ciudad')"><span class="icono">🏛️</span>ROMA</div>
+  <div class="card" onclick="elegir(this,'casa')"><span class="icono">🏠</span>CASA</div>
+  <div class="card" onclick="elegir(this,'camino')"><span class="icono">🛣️</span>CALZADA</div>
+  <div class="card" onclick="elegir(this,'escriben')"><span class="icono">✍️</span>ESCRITURA</div>
+  <div class="card" onclick="elegir(this,'dioses')"><span class="icono">⚡</span>DIOS</div>
+</div>
+
+<div class="columna">
+  <div class="card" onclick="comprobar(this,'ciudad')">ROMA ES UNA CIUDAD</div>
+  <div class="card" onclick="comprobar(this,'casa')">VIVEN EN CASAS</div>
+  <div class="card" onclick="comprobar(this,'camino')">HACEN CAMINOS</div>
+  <div class="card" onclick="comprobar(this,'escriben')">LOS ROMANOS ESCRIBEN</div>
+  <div class="card" onclick="comprobar(this,'dioses')">CREEN EN DIOSES</div>
+</div>
+
+</div>
+
+<div class="resultado" id="resultado2">Toca una imagen y busca su frase.</div>
+</div>
+
+<button class="boton" onclick="reiniciar()">Reiniciar actividad</button>
+
+<script>
+let seleccion = null;
+
+function elegir(elemento, valor){
+  seleccion = valor;
+  document.querySelectorAll('.card').forEach(c => c.style.outline = "none");
+  elemento.style.outline = "6px solid #facc15";
+}
+
+function comprobar(elemento, valor){
+  if(!seleccion){
+    alert("Primero toca una imagen.");
+    return;
+  }
+
+  if(seleccion === valor){
+    elemento.classList.add("correcto");
+    elemento.innerHTML = "✅ " + elemento.innerHTML;
+  }else{
+    elemento.classList.add("error");
+    setTimeout(()=>elemento.classList.remove("error"),800);
+  }
+
+  seleccion = null;
+}
+
+function reiniciar(){
+  location.reload();
+}
+</script>
+
+</body>
+</html>
